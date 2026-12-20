@@ -1,0 +1,10 @@
+LICENSE
+pyproject.toml
+Montepy/Class.py
+Montepy/Propagation.py
+Montepy/StandardClasses.py
+Montepy/__init__.py
+montepy.egg-info/PKG-INFO
+montepy.egg-info/SOURCES.txt
+montepy.egg-info/dependency_links.txt
+montepy.egg-info/top_level.txt
