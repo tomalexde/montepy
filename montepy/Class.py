@@ -1,6 +1,6 @@
 from collections.abc import Callable
 from typing import Any
-
+from inspect import signature
 
 class DataDistribution():
     """
@@ -53,7 +53,11 @@ class EmpiricalDistribution(DataDistribution):
     """
     def __init__(self, data: list, generator: Callable):
         self.data = data
-        self.generator = generator
+        if 'size' in signature(generator).parameters:
+            self.generator = generator
+        else:
+            raise TypeError("EmpiricalDistribution requires that generator has keyword parameter size")
+
 
     def generate(self, sample_size: int):
         return(self.generator(self.data, size=sample_size))
@@ -73,7 +77,10 @@ class ModelDistribution(DataDistribution):
         returns the output of ``self.model(size=sample_size)``
     """
     def __init__(self, model: Callable):
-        self.model = model
+        if 'size' in signature(model).parameters:
+            self.model = model
+        else:
+            raise TypeError("ModelDistribution requires that model has keyword parameter size")
 
     def generate(self, sample_size: int):
         return(self.model(size=sample_size))
